@@ -34,6 +34,7 @@ JSON = core.json
 #     26103101 with 2 by 0.10 ns)
 # Mini: 1 (26103001 with 2 missed clk_bus -> clk_sdr of the GS SDRAM by 0.55 ns)
 # Mini G: 3 (26103003 with 2 missed TS_SRAM_OUT by 0.34 ns, with 1 by 0.88 ns)
+#     (12.2026: the router did not end in 35 min with -bram_utilization_ratio 56# in the .xst, 102 of 104 block RAMs used)
 MAP_T_go ?= 3
 MAP_T_mini ?= 2
 MAP_T_minig ?= 3

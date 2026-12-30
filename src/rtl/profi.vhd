@@ -1157,6 +1157,8 @@ begin
 		IMG_OUT_LATENCY => 3,
 		ENABLE_PORTS => "0001",
 		ENABLE_RTC => 1,
+		RTC_FIFO_AW => 6,	-- the BIOS writes the date / the CMOS in a burst, the mcu takes up to 5 ms a cell
+		RTC_WR_EDGE => 1,	-- rtc_wr_n lasts the whole IO write of the CPU
 		ENABLE_AUX => 1,
 		ENABLE_FT => 0,
 		ENABLE_SD2 => 0
@@ -1188,7 +1190,7 @@ begin
 		JOY_L => joy_l16, JOY_R => joy_r16, JOY_WR => open,
 		PS2_CMD => x"0000", PS2_CMD_WR => '0',
 
-		LD_KIND => ld_kind, LD_SLOT => open, LD_SIZE => open, LD_START => open,
+		LD_KIND => ld_kind, LD_SLOT => open, LD_SIZE => open, LD_EXT => open, LD_START => open,
 		LD_ACTIVE => ld_active, LD_END => open, LD_ADDR => ld_addr, LD_DATA => ld_data,
 		LD_WR => ld_wr, LD_READY => '1',
 
@@ -1221,6 +1223,12 @@ begin
 		DEBUG_ADDR => x"0000",
 		DEBUG_DATA => x"0000",
 		RTC_DO => mc146818_do_bus,
+
+		-- no RPC, no IDE of the MiST scheme here
+		RPC_A => "00000000000", RPC_WE => '0', RPC_WD => x"00", RPC_RD => open,
+		HDD_CE => '0', HDD_CMD_REQ => '0', HDD_DAT_REQ => '0', HDD_CDDA_REQ => '0', HDD_DATA_IN => x"0000",
+		HDD_ADDR => open, HDD_DATA_OUT => open, HDD_WR => open, HDD_STATUS_WR => open, HDD_DATA_WR => open,
+		HDD_DATA_RD => open, HDD_CDDA_WR => open,
 
 		FT_SPI_ON => open, FT_VGA_ON => open, FT_RESET => open, FT_SCK => open, FT_MOSI => open,
 		FT_MISO => '1', FT_CS_N => open,

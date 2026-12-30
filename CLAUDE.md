@@ -33,6 +33,7 @@ The board modules (MCU link, memories, clocks, DACs, HDMI, OSD helpers) come fro
 ## Layout
 
 - `src/rtl/profi.vhd`: CPU (T80), memory, video, OSD, MCU link (`kg_mcu`), soft switches, sound (Turbosound FM, SAA1099, GS, OPL2, Covox), FDC, IDE, DivMMC / Z-Controller, ZiFi / RS232 over USB.
+- The RTC of `kg_mcu2`: `RTC_WR_EDGE` 1 (`rtc_wr_n` lasts the whole IO write of the CPU: without it one write fills the fifo) and `RTC_FIFO_AW` 6 (64 writes: the BIOS saves 34 CMOS cells in a burst, the firmware takes up to 5 ms a cell; 256 writes with more block RAM did not route on Mini G). Builds 26111401..26112104 lost the date and the CMOS set in the BIOS.
 - `src/rtl/osd`: the OSD of this core (`overlay.vhd`, 9-bit RGB, with `icons.vhd`), on `kg_sdpram` / `kg_sprom` / `kg_pix_doubler`.
 - `src/rtl/mcu`: the core-specific parts of the HID input: `hid_parser.vhd` (keyboard matrix, joysticks), `usb_ps2_lut.vhd`, `dot_matrix.v`.
 - `src/rtl/clock/clock.vhd`: the clocks (`kg_pll`) and the clock enables of the machine.
